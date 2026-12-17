@@ -1,662 +1,194 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-   <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Jiselle Martins | Engenheira de Software</title>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-      <link rel="icon" href="favicon-96x96.png">
-      <style>
-         :root {
-         --primary: #2f2f2f;
-         --secondary: #6b7280;
-         --accent: #ec4899;
-         --bg: #f9fafb;
-         --card: #ffffff;
-         }
-         * {
-         margin: 0;
-         padding: 0;
-         box-sizing: border-box;
-         }
-         body {
-         font-family: 'Inter', sans-serif;
-         background: var(--bg);
-         color: var(--primary);
-         line-height: 1.6;
-         }
-         header {
-         min-height: 100vh;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         text-align: center;
-         padding: 2rem;
-         background-image:
-         linear-gradient(
-         rgba(0, 0, 0, 0.45),
-         rgba(0, 0, 0, 0.45)
-         ),
-         url("board-jm.png");
-         background-size: cover;
-         background-position: center;
-         background-repeat: no-repeat;
-         }
-         header div {
-         position: relative;
-         z-index: 1;
-         color: white;
-         }
-         header h1 {
-         font-size: 3rem;
-         font-weight: 700;
-         }
-         header h2 {
-         font-size: 1.5rem;
-         color: var(--accent);
-         margin: 0.5rem 0 1.5rem;
-         }
-         header p {
-         max-width: 600px;
-         color: var(--card);
-         }
-         section {
-         max-width: 1100px;
-         margin: 0 auto;
-         padding: 4rem 2rem;
-         opacity: 0;
-         transform: translateY(40px);
-         transition: all 0.8s ease;
-         }
-         section.visible {
-         opacity: 1;
-         transform: translateY(0);
-         }
-         section h3 {
-         font-size: 2rem;
-         margin-bottom: 2rem;
-         position: relative;
-         }
-         section h3::after {
-         content: "";
-         width: 60px;
-         height: 4px;
-         background: var(--accent);
-         position: absolute;
-         left: 0;
-         bottom: -10px;
-         }
-         section h4 {
-         font-size: 1.3rem;
-         margin-top: 2rem;
-         margin-bottom: 1.5rem;
-         position: relative;
-         color: var(--primary);
-         }
-         section h4::before {
-         content: "";
-         width: 4px;
-         height: 24px;
-         background: var(--accent);
-         position: absolute;
-         left: -20px;
-         top: 0;
-         }
-         .card {
-         background: var(--card);
-         padding: 2rem;
-         border-radius: 16px;
-         box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-         margin-bottom: 2rem;
-         }
-         .card h4 {
-         font-size: 1.3rem;
-         margin-bottom: 0.3rem;
-         }
-         .card span {
-         font-size: 0.9rem;
-         color: var(--secondary);
-         }
-         ul {
-         margin-top: 1rem;
-         padding-left: 1.2rem;
-         }
-         ul li {
-         margin-bottom: 0.5rem;
-         }
-         .grid {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-         gap: 1.5rem;
-         }
-         .subsection {
-         margin-bottom: 3rem;
-         }
-         footer {
-         text-align: center;
-         padding: 3rem 2rem;
-         color: var(--secondary);
-         }
-         @keyframes fadeIn {
-         from { opacity: 0; }
-         to { opacity: 1; }
-         }
-         .lang-switch{
-         position:absolute;
-         top:20px;
-         right:20px;
-         z-index:10;
-         }
-         .lang-switch button{
-         background:rgba(255,255,255,0.2);
-         border:none;
-         color:white;
-         padding:6px 12px;
-         margin-left:6px;
-         border-radius:8px;
-         cursor:pointer;
-         font-weight:600;
-         backdrop-filter: blur(6px);
-         transition:0.2s;
-         }
-         .lang-switch button:hover{
-         background:rgba(255,255,255,0.35);
-         }
-         .skill-progress{
-         height:8px;
-         width:0;
-         background:#ec4899;
-         transition: width 1.5s ease;
-         }
-         .skill-progress.visible{
-         width:60%;
-         }
-      </style>
-   </head>
-   <body>
-      <header>
-         <div>
-            <h1>Jiselle Martins</h1>
-            <h2 
-               data-pt="Engenheira de Software"
-               data-en="Software Engineer">
-               Engenheira de Software
-            </h2>
-            <p
-               data-pt="Profissional com mais de 7 anos de experiência em consultorias e multinacionais, com forte atuação em desenvolvimento mobile e soluções financeiras escaláveis."
-               data-en="Software engineer with more than 7 years of experience in consulting firms and multinational companies, specializing in mobile development and scalable financial solutions.">
-               Profissional com mais de 7 anos de experiência em consultorias e multinacionais,
-               com forte atuação em desenvolvimento mobile e soluções financeiras escaláveis.
-            </p>
-         </div>
-         <div class="lang-switch">
-            <button onclick="setLanguage('pt')">PT</button>
-            <button onclick="setLanguage('en')">EN</button>
-         </div>
-      </header>
-      <section>
-         <h3 
-            data-pt="Experiência Profissional"
-            data-en="Professional Experience">
-            Experiência Profissional
-         </h3>
-         <div class="card">
-            <h4 
-               data-pt="Cielo — Engenheira de Software"
-               data-en="Cielo — Software Engineer">
-               Cielo — Engenheira de Software
-            </h4>
-            <span 
-               data-pt="Nov/2023 – Atual"
-               data-en="Nov/2023 – Present">
-            Nov/2023 – Atual
-            </span>
-            <ul>
-               <li 
-                  data-pt="Desenvolvimento e sustentação de apps financeiros"
-                  data-en="Development and maintenance of financial mobile applications">
-                  Desenvolvimento e sustentação de apps financeiros
-               </li>
-               <li 
-                  data-pt="Atuação em Pix, Open Finance e conciliação bancária"
-                  data-en="Work on Pix, Open Finance and banking reconciliation features">
-                  Atuação em Pix, Open Finance e conciliação bancária
-               </li>
-               <li 
-                  data-pt="Orquestração de MFEs embutidos no app"
-                  data-en="Orchestration of embedded micro frontends within the app">
-                  Orquestração de MFEs embutidos no app
-               </li>
-            </ul>
-         </div>
-         <div class="card">
-            <h4 
-               data-pt="Meta — Desenvolvedora Pleno"
-               data-en="Meta — Mid-level Software Developer">
-               Meta — Desenvolvedora Pleno
-            </h4>
-            <span>Mar/2021 – Aug/2023</span>
-            <ul>
-               <li 
-                  data-pt="Sustentação e evolução de sistemas Android e Flutter"
-                  data-en="Maintenance and evolution of Android and Flutter systems">
-                  Sustentação e evolução de sistemas Android e Flutter
-               </li>
-               <li 
-                  data-pt="Atuação pontual em aplicações Web"
-                  data-en="Occasional work on web applications">
-                  Atuação pontual em aplicações Web
-               </li>
-            </ul>
-         </div>
-         <div class="card">
-            <h4 
-               data-pt="GFX Consultoria — Desenvolvedora Júnior"
-               data-en="GFX Consulting — Junior Software Developer">
-               GFX Consultoria — Desenvolvedora Júnior
-            </h4>
-            <span>Nov/2018 – Mar/2021</span>
-            <ul>
-               <li 
-                  data-pt="Projetos para agro, educação, serviços financeiros e logística"
-                  data-en="Projects for agribusiness, education, financial services and logistics">
-                  Projetos para agro, educação, serviços financeiros e logística
-               </li>
-               <li 
-                  data-pt="Desenvolvimento mobile e web"
-                  data-en="Mobile and web development">
-                  Desenvolvimento mobile e web
-               </li>
-            </ul>
-         </div>
-         <div class="card">
-            <h4 
-               data-pt="GFX Consultoria — Estagiária de Desenvolvimento"
-               data-en="GFX Consulting — Software Development Intern">
-               GFX Consultoria — Estagiária de Desenvolvimento
-            </h4>
-            <span>Aug/2018 – Nov/2018</span>
-            <ul>
-               <li 
-                  data-pt="Estágio em desenvolvimento de software com foco em Android"
-                  data-en="Software development internship focused on Android">
-                  Estágio em desenvolvimento de software com foco em Android
-               </li>
-               <li 
-                  data-pt="Participação em iniciação de projetos e suporte às squads"
-                  data-en="Participation in project initialization and support for development squads">
-                  Participação em iniciação de projetos e suporte às squads
-               </li>
-            </ul>
-         </div>
-      </section>
-      <section>
-         <h3 
-            data-pt="Formação"
-            data-en="Education">
-            Formação
-         </h3>
-         <div class="grid">
-            <div class="card">
-               <h4 
-                  data-pt="Pós-graduação em Arquitetura de Software"
-                  data-en="Postgraduate Degree in Software Architecture">
-                  Pós-graduação em Arquitetura de Software
-               </h4>
-               <span 
-                  data-pt="Instituto Infnet • 2023–2024"
-                  data-en="Infnet Institute • 2023–2024">
-               Instituto Infnet • 2023–2024
-               </span>
-            </div>
-            <div class="card">
-               <h4 
-                  data-pt="Engenharia de Software"
-                  data-en="Software Engineering">
-                  Engenharia de Software
-               </h4>
-               <span 
-                  data-pt="Universidade Cesumar • 2019–2022"
-                  data-en="Cesumar University • 2019–2022">
-               Universidade Cesumar • 2019–2022
-               </span>
-            </div>
-            <div class="card">
-               <h4 
-                  data-pt="Ensino Médio Integrado ao Curso Técnico em Informática"
-                  data-en="High School with Technical Degree in Information Technology">
-                  Ensino Médio Integrado ao Curso Técnico em Informática
-               </h4>
-               <span 
-                  data-pt="EEEP Paulo Petrola • 2016–2018"
-                  data-en="EEEP Paulo Petrola Technical School • 2016–2018">
-               EEEP Paulo Petrola • 2016–2018
-               </span>
-            </div>
-         </div>
-      </section>
-      <section>
-         <h3 
-            data-pt="Hard Skills"
-            data-en="Hard Skills">
-            Hard Skills
-         </h3>
-         
-         <div class="subsection">
-            <h4 
-               data-pt="Linguagens &amp; Frameworks"
-               data-en="Languages &amp; Frameworks">
-               Linguagens &amp; Frameworks
-            </h4>
-            <div class="grid">
-               <div class="card"
-                  data-pt="Android (Kotlin e Java)"
-                  data-en="Android (Kotlin and Java)">
-                  Android (Kotlin e Java)
-               </div>
-               <div class="card">React Native</div>
-               <div class="card">Flutter</div>
-               <div class="card"
-                  data-pt="Integração (Rest/SOAP/+)"
-                  data-en="API Integration (REST/SOAP/+)">
-                  Integração (Rest/SOAP/+)
-               </div>
-            </div>
-         </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jiselle Martins | Engenheira de Software Mobile (Android, Flutter, React Native)</title>
+  <meta name="description" content="Engenheira de Software com mais de 7 anos de experiência em consultorias e multinacionais. Desenvolvimento mobile (Android, Flutter, React Native) e soluções financeiras: Pix, Open Finance e conciliação bancária.">
+  <meta name="author" content="Jiselle Martins">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://jisellevms.github.io/jisellemartins.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://jisellevms.github.io/jisellemartins.github.io/">
+  <link rel="alternate" hreflang="en" href="https://jisellevms.github.io/jisellemartins.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jisellevms.github.io/jisellemartins.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Jiselle Martins | Engenheira de Software Mobile (Android, Flutter, React Native)">
+  <meta property="og:description" content="Engenheira de Software com mais de 7 anos de experiência em consultorias e multinacionais. Desenvolvimento mobile (Android, Flutter, React Native) e soluções financeiras: Pix, Open Finance e conciliação bancária.">
+  <meta property="og:url" content="https://jisellevms.github.io/jisellemartins.github.io/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Jiselle Martins">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jiselle Martins | Engenheira de Software Mobile (Android, Flutter, React Native)">
+  <meta name="twitter:description" content="Engenheira de Software com mais de 7 anos de experiência em consultorias e multinacionais. Desenvolvimento mobile (Android, Flutter, React Native) e soluções financeiras: Pix, Open Finance e conciliação bancária.">
+  <link rel="icon" href="favicon-96x96.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jiselle Martins",
+  "jobTitle": "Engenheira de Software",
+  "description": "Engenheira de Software com mais de 7 anos de experiência em consultorias e multinacionais. Desenvolvimento mobile (Android, Flutter, React Native) e soluções financeiras: Pix, Open Finance e conciliação bancária.",
+  "url": "https://jisellevms.github.io/jisellemartins.github.io/",
+  "sameAs": [
+    "https://www.linkedin.com/in/jisellemartins",
+    "https://github.com/jisellevms"
+  ],
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Cielo"
+  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Instituto Infnet"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidade Cesumar"
+    }
+  ],
+  "knowsAbout": [
+    "Kotlin",
+    "Java",
+    "Android",
+    "Flutter",
+    "React Native",
+    "Clean Architecture",
+    "CI/CD",
+    "Pix",
+    "Open Finance"
+  ],
+  "knowsLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "inLanguage": "pt-BR"
+}
+  </script>
+</head>
+<body data-lang="pt" data-pt="./" data-en="en/">
+  <a class="skip" href="#main">Ir para o conteúdo</a>
 
-         <div class="subsection">
-            <h4 
-               data-pt="Arquitetura &amp; Padrões"
-               data-en="Architecture &amp; Patterns">
-               Arquitetura &amp; Padrões
-            </h4>
-            <div class="grid">
-               <div class="card"
-                  data-pt="Arquitetura Limpa"
-                  data-en="Clean Architecture">
-                  Arquitetura Limpa
-               </div>
-               <div class="card">Clean Code</div>
-               <div class="card">MVC - MVP - MVVM</div>
-               <div class="card">SQL - NoSQL - SQLite</div>
-            </div>
-         </div>
+  <nav class="topnav" aria-label="Menu">
+    <div class="topnav-in">
+      <a class="brand" href="#top">Jiselle Martins</a>
+      <div class="links"><a href="#experience">Experiência</a><a href="#skills">Skills</a><a href="#education">Formação</a><a href="#community">Comunidade</a><a href="#contact">Contato</a></div>
+      <div class="lang" role="group" aria-label="Idioma">
+        <a href="./" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true">PT</a>
+        <a href="en/" hreflang="en" lang="en" data-set-lang="en" >EN</a>
+      </div>
+    </div>
+  </nav>
 
-         <div class="subsection">
-            <h4 
-               data-pt="Testes"
-               data-en="Testing">
-               Testes
-            </h4>
-            <div class="grid">
-               <div class="card"
-                  data-pt="Testes unitários"
-                  data-en="Unit Testing">
-                  Testes unitários
-               </div>
-               <div class="card"
-                  data-pt="Testes manuais"
-                  data-en="Manual Testing">
-                  Testes manuais
-               </div>
-               <div class="card"
-                  data-pt="Automações"
-                  data-en="Automations">
-                  Automações
-               </div>
-            </div>
-         </div>
+  <div class="alt-banner" id="altBanner" hidden>
+    <span>This page is also available in English.</span>
+    <a href="en/" hreflang="en" data-set-lang="en">Read in English →</a>
+    <button type="button" id="altClose" aria-label="Fechar / Close">×</button>
+  </div>
 
-         <div class="subsection">
-            <h4 
-               data-pt="DevOps &amp; Infraestrutura"
-               data-en="DevOps &amp; Infrastructure">
-               DevOps &amp; Infraestrutura
-            </h4>
-            <div class="grid">
-               <div class="card">Git</div>
-               <div class="card">CI/CD</div>
-               <div class="card">GitLab / Bitbucket / GitHub</div>
-               <div class="card"
-                  data-pt="Observabilidade"
-                  data-en="Observability">
-                  Observabilidade
-               </div>
-            </div>
-         </div>
+  <header class="hero" id="top">
+    <div class="hero-in">
+      <p class="eyebrow">Engenheira de Software · Mobile</p>
+      <h1>Jiselle Martins</h1>
+      <p class="lead">Mais de 7 anos de experiência em consultorias e multinacionais, com forte atuação em desenvolvimento mobile e soluções financeiras escaláveis: Pix, Open Finance e conciliação bancária.</p>
+      <div class="cta">
+        <button type="button" class="btn btn-primary" id="cvBtn" title="Abre a impressão: escolha “Salvar como PDF”."><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Baixar CV (PDF)</button>
+        <a class="btn" href="https://www.linkedin.com/in/jisellemartins" target="_blank" rel="noopener me"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12v5.88h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/jisellevms" target="_blank" rel="noopener me"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="mailto:jisellevms@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-mail</a>
+      </div>
+      <ul class="stats"><li><strong>7+</strong><span>anos de experiência</span></li><li><strong>Fintech</strong><span>Pix · Open Finance</span></li><li><strong>Mobile</strong><span>Android · Flutter · React Native</span></li></ul>
+    </div>
+  </header>
 
-         <div class="subsection">
-            <h4 
-               data-pt="Distribuição de Apps"
-               data-en="App Distribution">
-               Distribuição de Apps
-            </h4>
-            <div class="grid">
-               <div class="card">Play Console</div>
-               <div class="card"
-                  data-pt="Firebase Distribution"
-                  data-en="Firebase Distribution">
-                  Firebase Distribution
-               </div>
-            </div>
-         </div>
+  <main id="main">
+    <section id="experience" aria-labelledby="h-exp">
+      <h2 id="h-exp">Experiência profissional</h2>
+      <ol class="timeline">
+        <li class="tl-item">
+          <article>
+            <header>
+              <h3>Engenheira de Software <span class="at">· Cielo</span></h3>
+              <p class="period">Nov/2023 – Atual</p>
+            </header>
+            <ul class="bullets"><li>Desenvolvimento e sustentação de aplicativos financeiros</li><li>Atuação em Pix, Open Finance e conciliação bancária</li><li>Orquestração de micro frontends (MFEs) embutidos no app</li></ul>
+          </article>
+        </li>
+        <li class="tl-item">
+          <article>
+            <header>
+              <h3>Desenvolvedora Pleno <span class="at">· Meta</span></h3>
+              <p class="period">Mar/2021 – Ago/2023</p>
+            </header>
+            <ul class="bullets"><li>Sustentação e evolução de sistemas Android e Flutter</li><li>Atuação pontual em aplicações Web</li></ul>
+          </article>
+        </li>
+        <li class="tl-item">
+          <article>
+            <header>
+              <h3>Desenvolvedora Júnior <span class="at">· GFX Consultoria</span></h3>
+              <p class="period">Nov/2018 – Mar/2021</p>
+            </header>
+            <ul class="bullets"><li>Projetos para agro, educação, serviços financeiros e logística</li><li>Desenvolvimento mobile e web</li></ul>
+          </article>
+        </li>
+        <li class="tl-item">
+          <article>
+            <header>
+              <h3>Estagiária de Desenvolvimento <span class="at">· GFX Consultoria</span></h3>
+              <p class="period">Ago/2018 – Nov/2018</p>
+            </header>
+            <ul class="bullets"><li>Estágio em desenvolvimento de software com foco em Android</li><li>Participação na iniciação de projetos e suporte às squads</li></ul>
+          </article>
+        </li>
+      </ol>
+    </section>
 
-         <div class="subsection">
-            <h4 
-               data-pt="Design &amp; IA"
-               data-en="Design &amp; AI">
-               Design &amp; IA
-            </h4>
-            <div class="grid">
-               <div class="card">Figma</div>
-               <div class="card"
-                  data-pt="Claude, GPT e Gemini"
-                  data-en="Claude, GPT and Gemini">
-                  Claude, GPT e Gemini
-               </div>
-            </div>
-         </div>
+    <section id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <p class="core-label">Stack principal</p>
+      <ul class="chips chips-core"><li class="chip chip-core">Kotlin</li><li class="chip chip-core">Java</li><li class="chip chip-core">Android</li><li class="chip chip-core">Flutter</li><li class="chip chip-core">React Native</li><li class="chip chip-core">Clean Architecture</li><li class="chip chip-core">CI/CD</li></ul>
+      <div class="skill-groups"><div class="skill-group"><h3>Mobile</h3><ul class="chips"><li class="chip">Android (Kotlin e Java)</li><li class="chip">Flutter</li><li class="chip">React Native</li><li class="chip">Micro frontends (MFE)</li></ul></div><div class="skill-group"><h3>Arquitetura e padrões</h3><ul class="chips"><li class="chip">Clean Architecture</li><li class="chip">Clean Code</li><li class="chip">MVC</li><li class="chip">MVP</li><li class="chip">MVVM</li></ul></div><div class="skill-group"><h3>Integração e dados</h3><ul class="chips"><li class="chip">REST</li><li class="chip">SOAP</li><li class="chip">SQL</li><li class="chip">NoSQL</li><li class="chip">SQLite</li></ul></div><div class="skill-group"><h3>Qualidade</h3><ul class="chips"><li class="chip">Testes unitários</li><li class="chip">Automação de testes</li></ul></div><div class="skill-group"><h3>DevOps</h3><ul class="chips"><li class="chip">Git</li><li class="chip">CI/CD</li><li class="chip">GitHub</li><li class="chip">GitLab</li><li class="chip">Bitbucket</li><li class="chip">Observabilidade</li></ul></div><div class="skill-group"><h3>Distribuição e ferramentas</h3><ul class="chips"><li class="chip">Play Console</li><li class="chip">Firebase App Distribution</li><li class="chip">Figma</li></ul></div><div class="skill-group"><h3>Domínio financeiro</h3><ul class="chips"><li class="chip">Pix</li><li class="chip">Open Finance</li><li class="chip">Conciliação bancária</li></ul></div><div class="skill-group"><h3>IA e metodologia</h3><ul class="chips"><li class="chip">Desenvolvimento assistido por IA (Claude, GPT, Gemini)</li><li class="chip">Metodologias ágeis</li><li class="chip">Levantamento de requisitos</li></ul></div></div>
+      <h3 class="sub">Como eu trabalho</h3>
+      <ul class="chips"><li class="chip chip-soft">Boa comunicação</li><li class="chip chip-soft">Adaptação rápida</li><li class="chip chip-soft">Colaboração</li><li class="chip chip-soft">Senso de dono</li><li class="chip chip-soft">Senso de urgência</li><li class="chip chip-soft">Proatividade</li></ul>
+    </section>
 
-         <div class="subsection">
-            <h4 
-               data-pt="Metodologia"
-               data-en="Methodology">
-               Metodologia
-            </h4>
-            <div class="grid">
-               <div class="card"
-                  data-pt="Metodologias ágeis"
-                  data-en="Agile Methodologies">
-                  Metodologias ágeis
-               </div>
-               <div class="card"
-                  data-pt="Levantamento de requisitos"
-                  data-en="Requirements Gathering">
-                  Levantamento de requisitos
-               </div>
-            </div>
-         </div>
-      </section>
-      <section>
-         <h3
-            data-pt="Soft Skills"
-            data-en="Soft Skills">
-            Soft Skills
-         </h3>
-         <div class="grid">
-            <div class="card"
-               data-pt="Boa comunicação"
-               data-en="Strong communication">
-               Boa comunicação
-            </div>
-            <div class="card"
-               data-pt="Adaptação rápida"
-               data-en="Fast adaptability">
-               Adaptação rápida
-            </div>
-            <div class="card"
-               data-pt="Colaborativa"
-               data-en="Collaborative mindset">
-               Colaborativa
-            </div>
-            <div class="card"
-               data-pt="Senso de dono"
-               data-en="Ownership mindset">
-               Senso de dono
-            </div>
-            <div class="card"
-               data-pt="Senso de urgência"
-               data-en="Sense of urgency">
-               Senso de urgência
-            </div>
-            <div class="card"
-               data-pt="Proatividade"
-               data-en="Proactivity">
-               Proatividade
-            </div>
-         </div>
-      </section>
-      <section>
-         <h3
-            data-pt="Trabalho Voluntário"
-            data-en="Volunteer Work">
-            Trabalho Voluntário
-         </h3>
-         <div class="card">
-            <h4
-               data-pt="GDG Fortaleza — Organizadora e Voluntária"
-               data-en="GDG Fortaleza — Organizer and Volunteer">
-               GDG Fortaleza — Organizadora e Voluntária
-            </h4>
-            <span
-               data-pt="Comunidade Google Developer Groups"
-               data-en="Google Developer Groups Community">
-            Comunidade Google Developer Groups
-            </span>
-            <ul>
-               <li
-                  data-pt="Apoio na organização de eventos, meetups e iniciativas voltadas à comunidade de tecnologia."
-                  data-en="Support in organizing events, meetups, and initiatives for the technology community.">
-                  Apoio na organização de eventos, meetups e iniciativas voltadas à comunidade de tecnologia.
-               </li>
-               <li
-                  data-pt="Promoção do compartilhamento de conhecimento em desenvolvimento de software, tecnologias Google e inovação."
-                  data-en="Promotion of knowledge sharing in software development, Google technologies, and innovation.">
-                  Promoção do compartilhamento de conhecimento em desenvolvimento de software, tecnologias Google e inovação.
-               </li>
-               <li
-                  data-pt="Colaboração com profissionais, estudantes e empresas para fortalecer o ecossistema tecnológico local."
-                  data-en="Collaboration with professionals, students, and companies to strengthen the local technology ecosystem.">
-                  Colaboração com profissionais, estudantes e empresas para fortalecer o ecossistema tecnológico local.
-               </li>
-            </ul>
-         </div>
-      </section>
-      <section>
-         <h3
-            data-pt="Idiomas"
-            data-en="Languages"
-            style="margin-top:4rem">
-            Idiomas
-         </h3>
-         <div class="grid">
-            <div class="card">
-               <strong
-                  data-pt="Português do Brasil"
-                  data-en="Brazilian Portuguese">
-               Português do Brasil
-               </strong>
-               <br/>
-               <small
-                  data-pt="Nativo"
-                  data-en="Native">
-               Nativo
-               </small>
-            </div>
-            <div class="card">
-               <strong
-                  data-pt="Inglês"
-                  data-en="English">
-               Inglês
-               </strong>
-               <br/>
-               <small
-                  data-pt="Intermediário (B1)"
-                  data-en="Intermediate (B1)">
-               Intermediário (B1)
-               </small>
-               <div class="skill-bar">
-                  <div class="skill-progress"></div>
-               </div>
-            </div>
-         </div>
-      </section>
-      <section>
-         <h3
-            data-pt="Contato"
-            data-en="Contact">
-            Contato
-         </h3>
-         <div class="card">
-            <p>
-               📧 
-               <a href="mailto:jisellevms@gmail.com">
-               jisellevms@gmail.com
-               </a>
-            </p>
-            <p>
-               📱 
-               <a href="tel:+5585986373679">
-               (85) 98637-3679
-               </a>
-            </p>
-            <p>
-               💼 
-               <a href="https://www.linkedin.com/in/jisellemartins" target="_blank">
-               linkedin.com/in/jisellemartins
-               </a>
-            </p>
-         </div>
-      </section>
-      <footer>
-         <p
-            data-pt="© 2026 • Jiselle Martins • Engenharia de Software 💙"
-            data-en="© 2026 • Jiselle Martins • Software Engineering 💙">
-            © 2026 • Jiselle Martins • Engenharia de Software 💙
-         </p>
-      </footer>
-      <script>
-         const sections = document.querySelectorAll('section');
-         
-         const observer = new IntersectionObserver(entries => {
-           entries.forEach(entry => {
-             if (entry.isIntersecting) {
-               entry.target.classList.add('visible');
-             }
-           });
-         }, { threshold: 0.15 });
-         
-         sections.forEach(section => observer.observe(section));
-         function setLanguage(lang){
-         
-         document.querySelectorAll("[data-pt]").forEach(el => {
-         el.textContent = el.dataset[lang]
-         })
-         
-         document.documentElement.lang = lang === "pt" ? "pt-BR" : "en"
-         
-         }
-         document.querySelectorAll('.skill-progress').forEach(bar => {
-         observer.observe(bar)
-         })
-         
-         observerCallback = entries => {
-         entries.forEach(entry => {
-         if(entry.isIntersecting){
-         entry.target.classList.add("visible")
-         }
-         })
-         }
-      </script>
-   </body>
+    <section id="education" aria-labelledby="h-edu">
+      <h2 id="h-edu">Formação</h2>
+      <ul class="grid"><li class="card"><h3>Pós-graduação em Arquitetura de Software</h3><p>Instituto Infnet</p><p class="period">2023 – 2024</p></li><li class="card"><h3>Bacharelado em Engenharia de Software</h3><p>Universidade Cesumar</p><p class="period">2019 – 2022</p></li><li class="card"><h3>Ensino Médio Integrado ao Curso Técnico em Informática</h3><p>EEEP Paulo Petrola</p><p class="period">2016 – 2018</p></li></ul>
+      <h3 class="sub">Idiomas</h3>
+      <ul class="grid grid-small"><li class="card"><h3>Português</h3><p>Nativo</p></li><li class="card"><h3>Inglês</h3><p>Intermediário (B1)</p></li></ul>
+    </section>
+
+    <section id="community" aria-labelledby="h-comm">
+      <h2 id="h-comm">Comunidade e voluntariado</h2>
+      <article class="card">
+        <h3>GDG Fortaleza</h3>
+        <p class="period">Organizadora e voluntária · Google Developer Groups</p>
+        <ul class="bullets"><li>Apoio na organização de eventos, meetups e iniciativas voltadas à comunidade de tecnologia.</li><li>Promoção do compartilhamento de conhecimento em desenvolvimento de software, tecnologias Google e inovação.</li><li>Colaboração com profissionais, estudantes e empresas para fortalecer o ecossistema tecnológico local.</li></ul>
+      </article>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Vamos conversar</h2>
+      <p class="contact-text">Aberta a conversar sobre oportunidades em desenvolvimento mobile e fintech, no Brasil e no exterior.</p>
+      <div class="cta cta-contact">
+        <a class="btn btn-primary" href="mailto:jisellevms@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>jisellevms@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/jisellemartins" target="_blank" rel="noopener me"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12v5.88h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/jisellevms" target="_blank" rel="noopener me"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 · Jiselle Martins · Engenharia de Software</p>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
 </html>

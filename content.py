@@ -1,0 +1,206 @@
+# -*- coding: utf-8 -*-
+"""Conteúdo do site (PT e EN). Edite aqui e rode `python3 build.py`."""
+
+# URL pública do site (sem barra final). Se renomear o repositório para
+# jisellevms.github.io, troque para "https://jisellevms.github.io".
+BASE_URL = "https://jisellevms.github.io/jisellemartins.github.io"
+
+NAME = "Jiselle Martins"
+EMAIL = "jisellevms@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/jisellemartins"
+GITHUB = "https://github.com/jisellevms"
+
+CONTENT = {
+    "pt": {
+        "html_lang": "pt-BR",
+        "og_locale": "pt_BR",
+        "title": "Jiselle Martins | Engenheira de Software Mobile (Android, Flutter, React Native)",
+        "description": "Engenheira de Software com mais de 7 anos de experiência em consultorias e multinacionais. Desenvolvimento mobile (Android, Flutter, React Native) e soluções financeiras: Pix, Open Finance e conciliação bancária.",
+        "role": "Engenheira de Software · Mobile",
+        "summary": "Mais de 7 anos de experiência em consultorias e multinacionais, com forte atuação em desenvolvimento mobile e soluções financeiras escaláveis: Pix, Open Finance e conciliação bancária.",
+        "skip": "Ir para o conteúdo",
+        "nav": [("experience", "Experiência"), ("skills", "Skills"), ("education", "Formação"), ("community", "Comunidade"), ("contact", "Contato")],
+        "cta_cv": "Baixar CV (PDF)",
+        "cta_cv_hint": "Abre a impressão: escolha “Salvar como PDF”.",
+        "cta_email": "E-mail",
+        "stats": [("7+", "anos de experiência"), ("Fintech", "Pix · Open Finance"), ("Mobile", "Android · Flutter · React Native")],
+        "switch_label": "Idioma",
+        "alt_banner": "This page is also available in English.",
+        "alt_banner_link": "Read in English →",
+        "h_experience": "Experiência profissional",
+        "experience": [
+            {
+                "company": "Cielo",
+                "role": "Engenheira de Software",
+                "period": "Nov/2023 – Atual",
+                "start": "2023-11",
+                "bullets": [
+                    "Desenvolvimento e sustentação de aplicativos financeiros",
+                    "Atuação em Pix, Open Finance e conciliação bancária",
+                    "Orquestração de micro frontends (MFEs) embutidos no app",
+                ],
+            },
+            {
+                "company": "Meta",
+                "role": "Desenvolvedora Pleno",
+                "period": "Mar/2021 – Ago/2023",
+                "start": "2021-03",
+                "bullets": [
+                    "Sustentação e evolução de sistemas Android e Flutter",
+                    "Atuação pontual em aplicações Web",
+                ],
+            },
+            {
+                "company": "GFX Consultoria",
+                "role": "Desenvolvedora Júnior",
+                "period": "Nov/2018 – Mar/2021",
+                "start": "2018-11",
+                "bullets": [
+                    "Projetos para agro, educação, serviços financeiros e logística",
+                    "Desenvolvimento mobile e web",
+                ],
+            },
+            {
+                "company": "GFX Consultoria",
+                "role": "Estagiária de Desenvolvimento",
+                "period": "Ago/2018 – Nov/2018",
+                "start": "2018-08",
+                "bullets": [
+                    "Estágio em desenvolvimento de software com foco em Android",
+                    "Participação na iniciação de projetos e suporte às squads",
+                ],
+            },
+        ],
+        "h_skills": "Skills",
+        "core_label": "Stack principal",
+        "core": ["Kotlin", "Java", "Android", "Flutter", "React Native", "Clean Architecture", "CI/CD"],
+        "skill_groups": [
+            ("Mobile", ["Android (Kotlin e Java)", "Flutter", "React Native", "Micro frontends (MFE)"]),
+            ("Arquitetura e padrões", ["Clean Architecture", "Clean Code", "MVC", "MVP", "MVVM"]),
+            ("Integração e dados", ["REST", "SOAP", "SQL", "NoSQL", "SQLite"]),
+            ("Qualidade", ["Testes unitários", "Automação de testes"]),
+            ("DevOps", ["Git", "CI/CD", "GitHub", "GitLab", "Bitbucket", "Observabilidade"]),
+            ("Distribuição e ferramentas", ["Play Console", "Firebase App Distribution", "Figma"]),
+            ("Domínio financeiro", ["Pix", "Open Finance", "Conciliação bancária"]),
+            ("IA e metodologia", ["Desenvolvimento assistido por IA (Claude, GPT, Gemini)", "Metodologias ágeis", "Levantamento de requisitos"]),
+        ],
+        "h_soft": "Como eu trabalho",
+        "soft": ["Boa comunicação", "Adaptação rápida", "Colaboração", "Senso de dono", "Senso de urgência", "Proatividade"],
+        "h_education": "Formação",
+        "education": [
+            ("Pós-graduação em Arquitetura de Software", "Instituto Infnet", "2023 – 2024"),
+            ("Bacharelado em Engenharia de Software", "Universidade Cesumar", "2019 – 2022"),
+            ("Ensino Médio Integrado ao Curso Técnico em Informática", "EEEP Paulo Petrola", "2016 – 2018"),
+        ],
+        "h_community": "Comunidade e voluntariado",
+        "community_title": "GDG Fortaleza",
+        "community_role": "Organizadora e voluntária · Google Developer Groups",
+        "community": [
+            "Apoio na organização de eventos, meetups e iniciativas voltadas à comunidade de tecnologia.",
+            "Promoção do compartilhamento de conhecimento em desenvolvimento de software, tecnologias Google e inovação.",
+            "Colaboração com profissionais, estudantes e empresas para fortalecer o ecossistema tecnológico local.",
+        ],
+        "h_languages": "Idiomas",
+        "languages": [("Português", "Nativo"), ("Inglês", "Intermediário (B1)")],
+        "h_contact": "Vamos conversar",
+        "contact_text": "Aberta a conversar sobre oportunidades em desenvolvimento mobile e fintech, no Brasil e no exterior.",
+        "footer": "Engenharia de Software",
+        "print_hint": "Dica: na janela de impressão, escolha “Salvar como PDF”.",
+    },
+    "en": {
+        "html_lang": "en",
+        "og_locale": "en_US",
+        "title": "Jiselle Martins | Mobile Software Engineer (Android, Flutter, React Native)",
+        "description": "Software Engineer with 7+ years of experience in consulting firms and multinational companies. Mobile development (Android, Flutter, React Native) and financial solutions: Pix, Open Finance and bank reconciliation.",
+        "role": "Software Engineer · Mobile",
+        "summary": "7+ years of experience in consulting firms and multinational companies, specializing in mobile development and scalable financial solutions: Pix, Open Finance and bank reconciliation.",
+        "skip": "Skip to content",
+        "nav": [("experience", "Experience"), ("skills", "Skills"), ("education", "Education"), ("community", "Community"), ("contact", "Contact")],
+        "cta_cv": "Download CV (PDF)",
+        "cta_cv_hint": "Opens the print dialog: choose “Save as PDF”.",
+        "cta_email": "Email",
+        "stats": [("7+", "years of experience"), ("Fintech", "Pix · Open Finance"), ("Mobile", "Android · Flutter · React Native")],
+        "switch_label": "Language",
+        "alt_banner": "Esta página também está disponível em português.",
+        "alt_banner_link": "Ler em português →",
+        "h_experience": "Professional experience",
+        "experience": [
+            {
+                "company": "Cielo",
+                "role": "Software Engineer",
+                "period": "Nov 2023 – Present",
+                "start": "2023-11",
+                "bullets": [
+                    "Development and maintenance of financial mobile applications",
+                    "Work on Pix, Open Finance and bank reconciliation features",
+                    "Orchestration of micro frontends (MFEs) embedded in the app",
+                ],
+            },
+            {
+                "company": "Meta",
+                "role": "Mid-level Software Developer",
+                "period": "Mar 2021 – Aug 2023",
+                "start": "2021-03",
+                "bullets": [
+                    "Maintenance and evolution of Android and Flutter systems",
+                    "Occasional work on web applications",
+                ],
+            },
+            {
+                "company": "GFX Consultoria",
+                "role": "Junior Software Developer",
+                "period": "Nov 2018 – Mar 2021",
+                "start": "2018-11",
+                "bullets": [
+                    "Projects for agribusiness, education, financial services and logistics",
+                    "Mobile and web development",
+                ],
+            },
+            {
+                "company": "GFX Consultoria",
+                "role": "Software Development Intern",
+                "period": "Aug 2018 – Nov 2018",
+                "start": "2018-08",
+                "bullets": [
+                    "Software development internship focused on Android",
+                    "Project kick-off participation and support for development squads",
+                ],
+            },
+        ],
+        "h_skills": "Skills",
+        "core_label": "Core stack",
+        "core": ["Kotlin", "Java", "Android", "Flutter", "React Native", "Clean Architecture", "CI/CD"],
+        "skill_groups": [
+            ("Mobile", ["Android (Kotlin and Java)", "Flutter", "React Native", "Micro frontends (MFE)"]),
+            ("Architecture & patterns", ["Clean Architecture", "Clean Code", "MVC", "MVP", "MVVM"]),
+            ("Integration & data", ["REST", "SOAP", "SQL", "NoSQL", "SQLite"]),
+            ("Quality", ["Unit testing", "Test automation"]),
+            ("DevOps", ["Git", "CI/CD", "GitHub", "GitLab", "Bitbucket", "Observability"]),
+            ("Distribution & tools", ["Play Console", "Firebase App Distribution", "Figma"]),
+            ("Financial domain", ["Pix", "Open Finance", "Bank reconciliation"]),
+            ("AI & methodology", ["AI-assisted development (Claude, GPT, Gemini)", "Agile methodologies", "Requirements gathering"]),
+        ],
+        "h_soft": "How I work",
+        "soft": ["Strong communication", "Fast adaptability", "Collaboration", "Ownership mindset", "Sense of urgency", "Proactivity"],
+        "h_education": "Education",
+        "education": [
+            ("Postgraduate Degree in Software Architecture", "Infnet Institute", "2023 – 2024"),
+            ("Bachelor’s Degree in Software Engineering", "Cesumar University", "2019 – 2022"),
+            ("High School with Technical Degree in IT", "EEEP Paulo Petrola Technical School", "2016 – 2018"),
+        ],
+        "h_community": "Community & volunteering",
+        "community_title": "GDG Fortaleza",
+        "community_role": "Organizer and volunteer · Google Developer Groups",
+        "community": [
+            "Support in organizing events, meetups and initiatives for the technology community.",
+            "Promotion of knowledge sharing in software development, Google technologies and innovation.",
+            "Collaboration with professionals, students and companies to strengthen the local tech ecosystem.",
+        ],
+        "h_languages": "Languages",
+        "languages": [("Portuguese", "Native"), ("English", "Intermediate (B1)")],
+        "h_contact": "Let’s talk",
+        "contact_text": "Open to conversations about mobile development and fintech opportunities, in Brazil and abroad.",
+        "footer": "Software Engineering",
+        "print_hint": "Tip: in the print dialog, choose “Save as PDF”.",
+    },
+}
