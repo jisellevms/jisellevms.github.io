@@ -111,7 +111,9 @@ def render(lang):
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{e(c['title'])}">
   <meta name="twitter:description" content="{e(c['description'])}">
-  <link rel="icon" href="{root}favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="{root}favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="{root}favicon-96x96.png">
+  <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
