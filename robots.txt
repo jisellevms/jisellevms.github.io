@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jisellevms.github.io/jisellemartins.github.io/sitemap.xml
+Sitemap: https://jisellevms.github.io/sitemap.xml

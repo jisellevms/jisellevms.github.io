@@ -3,7 +3,7 @@
 
 # URL pública do site (sem barra final). Se renomear o repositório para
 # jisellevms.github.io, troque para "https://jisellevms.github.io".
-BASE_URL = "https://jisellevms.github.io/jisellemartins.github.io"
+BASE_URL = "https://jisellevms.github.io"
 
 NAME = "Jiselle Martins"
 EMAIL = "jisellevms@gmail.com"
