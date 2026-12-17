@@ -108,7 +108,12 @@ def render(lang):
   <meta property="og:url" content="{self_url}">
   <meta property="og:locale" content="{c['og_locale']}">
   <meta property="og:site_name" content="{NAME}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{BASE_URL}/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{NAME} — Software Engineer · Mobile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{BASE_URL}/assets/og-image.png">
   <meta name="twitter:title" content="{e(c['title'])}">
   <meta name="twitter:description" content="{e(c['description'])}">
   <link rel="icon" type="image/svg+xml" href="{root}favicon.svg">
